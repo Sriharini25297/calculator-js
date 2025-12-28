@@ -1,0 +1,124 @@
+<html>
+    <head>
+        <title>My Calculator</title>
+        <style>
+        body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;   /* horizontal center */
+        align-items: center; 
+        background-color: rgba(166, 233, 233, 0.502);      /* vertical center */
+    }
+
+    #whole {
+        text-align: center;
+        padding: 20px;
+        border: 2px solid rgb(19, 8, 181);
+        border-radius: 10px;
+    }
+    #display-box {
+    width: 100%;
+    height: 10%;
+    font-size: 20px;
+    text-align: right;
+    padding: 10px;
+    box-sizing: border-box;
+    border: none;
+    outline: none;
+}
+    button {
+    width: 50px;
+    height: 50px;
+    margin: 5px;
+    font-size: 18px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    background-color: #e0e0e0;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s;
+    color:blue
+}
+
+/* hover effect */
+button:hover {
+    background-color: #d5d5d5;
+}
+
+/* click (press) effect */
+button:active {
+    transform: scale(0.95);
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+}
+
+        </style>
+    </head>
+    <body>
+        <div id = "whole">
+        <div id = "disbox">
+        <input type = "text" id = "display-box" readonly>
+        </div>
+        <div id = "button">
+            <button onclick = "clearDisplay()">clear</button>
+            <button onclick = "backspace()" style = "size: 50px;">asc</button>
+            <button onclick = "collect('.')">.</button>
+            <br>
+            <button onclick = "collect('1')">1</button>
+            <button onclick = "collect('2')">2</button>
+            <button onclick = "collect('3')">3</button>
+            <br>
+            <button onclick = "collect('4')">4</button>
+            <button onclick = "collect('5')">5</button>
+            <button onclick = "collect('6')">6</button>
+            <br>
+            <button onclick = "collect('7')">7</button>
+            <button onclick = "collect('8')">8</button>
+            <button onclick = "collect('9')">9</button>
+            <br>
+            <button onclick = "collect('0')">0</button>
+            <button onclick = "collect('+')">+</button>
+            <button onclick = "collect('-')">-</button>
+            <br>
+            <button onclick = "collect('*')">*</button>
+            <button onclick = "collect('/')">/</button>
+            <button onclick = "calculate()">=</button>
+        </div>
+        </div>
+        <script>
+            const display = document.getElementById('display-box');
+            document.addEventListener("keydown",(e)=>{
+                if("0123456789+-*/.".includes(e.key)){
+                    collect(e.key);
+                }
+                if(e.key == "Enter"){
+                    calculate();
+                }
+                if(e.key=="Backspace"){
+                    backspace();
+                }
+                if(e.key == "Escape"){
+                    clearDisplay();
+                }
+            });
+            function collect(value){
+                let lastchar = display.value.slice(-1);
+                if(value=='.' && lastchar == '.')
+                    return;
+                display.value+=value;
+            }
+            function backspace(){
+                display.value = display.value.slice(0,-1);
+            }
+            function clearDisplay(){
+                display.value = "";
+            }
+            function calculate(){
+                try{
+                    display.value = eval(display.value);
+                }catch{
+                    display.value = "Error";
+                }
+            }
+        </script>
+    </body>
+</html>
